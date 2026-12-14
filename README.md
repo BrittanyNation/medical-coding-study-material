@@ -20,6 +20,8 @@ This repository is study material. It is a learning record, not a certification 
 | [03-finding-codes.md](03-finding-codes.md) | The lookup workflow: documentation, Alphabetic Index, Tabular List, CPT index and guidelines, HCPCS, modifiers, NCCI edits |
 | [04-glossary.md](04-glossary.md) | Day one terms every coding and billing student needs |
 | [05-practice-questions.md](05-practice-questions.md) | Practice questions with an answer key, covering linkage, lookup order, and code choice |
+| [06-ob-coding.md](06-ob-coding.md) | OB/GYN coding study notes: the global OB package, prenatal Z codes, Chapter 15 O codes, and the COBGC specialty goal |
+| [07-billing-study.md](07-billing-study.md) | Medical billing study notes: the claim lifecycle, key CMS-1500 boxes, denials, CARC codes, and how the billing job titles map to the cycle |
 
 ## The three code sets at the center of everything
 
