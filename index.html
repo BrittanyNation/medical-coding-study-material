@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Medical Billing and Coding Study Site | Brittany Nation</title>
+<meta name="description" content="Study notes for medical billing and coding: the revenue cycle, how codes connect, code lookup, OB coding, billing, and CPC exam prep.">
+<style>
+  :root{
+    --pink:#e2608c;
+    --pink-soft:#fbe3ec;
+    --pink-light:#fdf0f5;
+    --mint:#3d9e78;
+    --mint-soft:#dcf2e7;
+    --mint-light:#eef8f3;
+    --gold:#b8860b;
+    --gold-bright:#e3b93c;
+    --gold-soft:#faf0d2;
+    --cream:#fffaf3;
+    --ink:#3d3340;
+    --ink-soft:#6f6472;
+    --card:#ffffff;
+    --line:#f0e2d8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    background:var(--cream);
+    color:var(--ink);
+    line-height:1.6;
+  }
+  a{color:var(--pink);text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px;}
+
+  /* Top bar */
+  .topbar{
+    background:var(--card);
+    border-bottom:3px solid var(--gold-bright);
+    position:sticky;top:0;z-index:10;
+  }
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px;flex-wrap:wrap;gap:8px;}
+  .brand{font-weight:700;font-size:1.05rem;color:var(--ink);}
+  .brand span{color:var(--pink);}
+  nav{display:flex;gap:16px;flex-wrap:wrap;font-size:.92rem;}
+  nav a{color:var(--ink-soft);font-weight:600;}
+  nav a:hover{color:var(--pink);text-decoration:none;}
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(135deg,var(--pink-light) 0%,var(--cream) 55%,var(--mint-light) 100%);
+    border-bottom:1px solid var(--line);
+    padding:56px 0 48px;
+    text-align:center;
+  }
+  .hero .badge{
+    display:inline-block;background:var(--card);border:2px solid var(--gold-bright);
+    color:var(--gold);font-weight:700;font-size:.82rem;letter-spacing:.06em;
+    padding:5px 14px;border-radius:999px;margin-bottom:18px;text-transform:uppercase;
+  }
+  .hero h1{font-size:2.5rem;line-height:1.2;margin-bottom:14px;}
+  .hero h1 .p{color:var(--pink);}
+  .hero h1 .m{color:var(--mint);}
+  .hero p.lead{max-width:680px;margin:0 auto 22px;color:var(--ink-soft);font-size:1.08rem;}
+  .hero .path{
+    display:inline-block;background:var(--card);border:1px solid var(--line);
+    border-radius:12px;padding:14px 20px;font-size:.95rem;max-width:640px;
+    box-shadow:0 2px 10px rgba(226,96,140,.08);
+  }
+  .hero .path strong{color:var(--pink);}
+  .codesets{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;}
+  .codeset{
+    background:var(--card);border-radius:12px;padding:12px 18px;min-width:200px;
+    border-top:4px solid var(--pink);box-shadow:0 2px 8px rgba(61,51,64,.06);text-align:left;
+  }
+  .codeset.mint{border-top-color:var(--mint);}
+  .codeset.gold{border-top-color:var(--gold-bright);}
+  .codeset h3{font-size:1rem;margin-bottom:2px;}
+  .codeset p{font-size:.88rem;color:var(--ink-soft);}
+
+  /* Sections */
+  section{padding:48px 0 8px;}
+  .sec-head{text-align:center;margin-bottom:28px;}
+  .sec-head .tag{
+    display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    padding:4px 12px;border-radius:999px;margin-bottom:10px;
+  }
+  .tag.pink{background:var(--pink-soft);color:var(--pink);}
+  .tag.mint{background:var(--mint-soft);color:var(--mint);}
+  .tag.gold{background:var(--gold-soft);color:var(--gold);}
+  .sec-head h2{font-size:1.8rem;margin-bottom:8px;}
+  .sec-head p{color:var(--ink-soft);max-width:640px;margin:0 auto;}
+
+  /* Step grids */
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;}
+  .step{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;
+    box-shadow:0 2px 8px rgba(61,51,64,.05);
+  }
+  .step .num{
+    display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;
+    border-radius:50%;font-weight:700;color:#fff;margin-bottom:10px;font-size:.95rem;
+  }
+  .num.pink{background:var(--pink);}
+  .num.mint{background:var(--mint);}
+  .num.gold{background:var(--gold-bright);}
+  .step h3{font-size:1rem;margin-bottom:6px;}
+  .step p{font-size:.9rem;color:var(--ink-soft);}
+
+  /* Claim example boxes */
+  .claim{
+    background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:22px;margin-bottom:20px;box-shadow:0 2px 8px rgba(61,51,64,.05);
+  }
+  .claim h3{margin-bottom:4px;font-size:1.15rem;}
+  .claim h3 .accent-p{color:var(--pink);}
+  .claim h3 .accent-m{color:var(--mint);}
+  .claim .sub{color:var(--ink-soft);font-size:.92rem;margin-bottom:14px;}
+  .dx{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+  .dx span{
+    background:var(--pink-light);border:1px solid var(--pink-soft);border-radius:8px;
+    padding:4px 10px;font-size:.86rem;font-weight:600;
+  }
+  .dx span b{color:var(--pink);}
+  table{width:100%;border-collapse:collapse;font-size:.9rem;}
+  th,td{padding:8px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{background:var(--mint-light);color:var(--ink);font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;}
+  td.code{font-weight:700;white-space:nowrap;}
+  td.ptr{font-weight:700;color:var(--mint);white-space:nowrap;}
+  .rule{
+    background:var(--gold-soft);border-left:5px solid var(--gold-bright);border-radius:8px;
+    padding:14px 18px;font-size:.95rem;margin-top:6px;
+  }
+
+  /* Two column highlight panels */
+  .panels{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px;}
+  .panel{border-radius:14px;padding:22px;border:1px solid var(--line);background:var(--card);}
+  .panel.pink{background:var(--pink-light);}
+  .panel.mint{background:var(--mint-light);}
+  .panel h3{margin-bottom:12px;font-size:1.12rem;}
+  .panel ul{list-style:none;}
+  .panel li{padding:6px 0 6px 22px;position:relative;font-size:.93rem;color:var(--ink);}
+  .panel li::before{content:"";position:absolute;left:2px;top:13px;width:9px;height:9px;border-radius:50%;}
+  .panel.pink li::before{background:var(--pink);}
+  .panel.mint li::before{background:var(--mint);}
+  .panel li b{color:var(--ink);}
+
+  /* Glossary strip */
+  .gloss{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;}
+  .term{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--gold-bright);border-radius:10px;padding:14px;}
+  .term h4{font-size:.95rem;margin-bottom:4px;color:var(--gold);}
+  .term p{font-size:.85rem;color:var(--ink-soft);}
+
+  /* File cards */
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;}
+  .fcard{
+    display:block;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;
+    box-shadow:0 2px 8px rgba(61,51,64,.05);color:var(--ink);
+  }
+  .fcard:hover{text-decoration:none;transform:translateY(-2px);box-shadow:0 6px 16px rgba(226,96,140,.14);}
+  .fcard{transition:transform .15s ease,box-shadow .15s ease;}
+  .fcard .fname{font-size:.78rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px;}
+  .fcard.pink .fname{color:var(--pink);}
+  .fcard.mint .fname{color:var(--mint);}
+  .fcard.gold .fname{color:var(--gold);}
+  .fcard h3{font-size:1.05rem;margin-bottom:6px;}
+  .fcard p{font-size:.88rem;color:var(--ink-soft);}
+  .fcard .go{margin-top:10px;font-weight:700;font-size:.88rem;color:var(--pink);}
+
+  footer{
+    margin-top:56px;background:var(--card);border-top:3px solid var(--gold-bright);
+    padding:28px 0;text-align:center;color:var(--ink-soft);font-size:.9rem;
+  }
+  footer .brand{margin-bottom:6px;}
+
+  @media (max-width:640px){
+    .hero h1{font-size:1.9rem;}
+    .sec-head h2{font-size:1.45rem;}
+    table{font-size:.82rem;}
+    th,td{padding:6px;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <div class="brand">Brittany Nation <span>|</span> Medical Coding Studies</div>
+    <nav>
+      <a href="#revenue-cycle">Revenue Cycle</a>
+      <a href="#codes-connect">Codes Connect</a>
+      <a href="#finding-codes">Finding Codes</a>
+      <a href="#ob-coding">OB Coding</a>
+      <a href="#billing">Billing</a>
+      <a href="#notes">Study Notes</a>
+    </nav>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="badge">Study Site</div>
+    <h1>Medical <span class="p">Billing</span> and <span class="m">Coding</span>,<br>Learned One Claim at a Time</h1>
+    <p class="lead">My study notes for how a patient visit becomes a paid claim: the codes, the connections between them, and the billing work that carries a claim from the front desk to final payment.</p>
+    <div class="path">
+      <strong>My path:</strong> Medical Coding Technical Certificate at Nashville State Community College, Spring 2027, fully online through the AAPC educational partnership. CPC candidate on that path, with obstetrics and gynecology coding (the COBGC specialty) as the goal after the CPC.
+    </div>
+    <div class="codesets">
+      <div class="codeset">
+        <h3>ICD-10-CM</h3>
+        <p>Tells why. The diagnosis, the reason for the visit.</p>
+      </div>
+      <div class="codeset mint">
+        <h3>CPT</h3>
+        <p>Tells what was done. The procedure or service performed.</p>
+      </div>
+      <div class="codeset gold">
+        <h3>HCPCS Level II</h3>
+        <p>Covers what CPT does not: supplies, drugs, injections, and equipment.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="revenue-cycle">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag pink">Start Here</div>
+      <h2>The Revenue Cycle: 8 Steps</h2>
+      <p>The full path a patient visit travels, from scheduling to final payment. Coding and billing are different jobs at different steps of the same cycle.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num pink">1</div><h3>Scheduling and Registration</h3><p>The appointment is made and insurance details are collected. Errors here cause denials later.</p></div>
+      <div class="step"><div class="num mint">2</div><h3>Eligibility Verification</h3><p>The office confirms coverage, what the plan pays, and whether anything is needed in advance.</p></div>
+      <div class="step"><div class="num gold">3</div><h3>Prior Authorization</h3><p>Services the payer must approve ahead of time are requested and documented. No authorization often means no payment.</p></div>
+      <div class="step"><div class="num pink">4</div><h3>The Visit and Documentation</h3><p>The provider writes the note: the reason, the exam, the assessment, and what was done. This note is the source for everything after it.</p></div>
+      <div class="step"><div class="num mint">5</div><h3>Charge Entry and Coding</h3><p>Services are entered as charges, and the coder assigns ICD-10-CM, CPT, and HCPCS codes the documentation supports.</p></div>
+      <div class="step"><div class="num gold">6</div><h3>Claim Submission</h3><p>The claim goes to the payer on the CMS-1500 form or its electronic 837P version, usually through a clearinghouse.</p></div>
+      <div class="step"><div class="num pink">7</div><h3>Payment Posting and Denials</h3><p>The payer pays, reduces, or denies each line. Payments are posted and denied lines are corrected, appealed, or written off.</p></div>
+      <div class="step"><div class="num mint">8</div><h3>Patient Billing and Follow Up</h3><p>Any remaining patient responsibility is billed, and unpaid accounts are followed up until the balance is resolved.</p></div>
+    </div>
+    <div class="rule" style="margin-top:20px;">A <b>coder</b> answers: what codes does this documentation support? A <b>biller</b> answers: did this claim go out clean, and did it get paid correctly?</div>
+  </div>
+</section>
+
+<section id="codes-connect">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag mint">The Heart of Coding</div>
+      <h2>How Codes Connect</h2>
+      <p>Every procedure line on a claim must point back to the diagnosis that makes it medically necessary. On the CMS-1500, Box 21 lists the diagnoses (A, B, C...) and column 24E on each service line holds the pointer to its reason.</p>
+    </div>
+
+    <div class="claim">
+      <h3>Example 1: <span class="accent-p">Diabetes Follow Up</span></h3>
+      <p class="sub">James, 52, comes in for a diabetes follow up. He also has hypertension.</p>
+      <div class="dx">
+        <span><b>A</b> &nbsp;E11.9 Type 2 diabetes, no complications</span>
+        <span><b>B</b> &nbsp;I10 Essential hypertension</span>
+      </div>
+      <table>
+        <tr><th>CPT</th><th>Service</th><th>Pointer</th><th>Why</th></tr>
+        <tr><td class="code">99213</td><td>Established patient office visit</td><td class="ptr">A, B</td><td>The visit addressed both conditions</td></tr>
+        <tr><td class="code">83036</td><td>Hemoglobin A1c lab test</td><td class="ptr">A</td><td>The A1c monitors diabetes, so it points to E11.9 only</td></tr>
+      </table>
+      <p class="sub" style="margin-top:12px;margin-bottom:0;">The A1c has nothing to do with hypertension. If its pointer were missing, or pointed only to I10, the payer would deny the lab as not medically necessary.</p>
+    </div>
+
+    <div class="claim">
+      <h3>Example 2: <span class="accent-m">OB Prenatal Visit at 24 Weeks</span></h3>
+      <p class="sub">A routine prenatal visit in a normal first pregnancy, with the anatomy ultrasound and glucose screening.</p>
+      <div class="dx">
+        <span><b>A</b> &nbsp;Z34.02 Supervision of normal first pregnancy, second trimester</span>
+        <span><b>B</b> &nbsp;Z3A.24 24 weeks of gestation</span>
+        <span><b>C</b> &nbsp;Z36.3 Antenatal screening for malformations</span>
+      </div>
+      <table>
+        <tr><th>CPT</th><th>Service</th><th>Pointer</th><th>Why</th></tr>
+        <tr><td class="code">59425</td><td>Antepartum care only, 4 to 6 visits</td><td class="ptr">A, B</td><td>Prenatal supervision at 24 weeks</td></tr>
+        <tr><td class="code">76805</td><td>Ultrasound, pregnant uterus, anatomy exam</td><td class="ptr">A, B, C</td><td>The anatomy scan is the malformation screening</td></tr>
+        <tr><td class="code">82950</td><td>Glucose screening test</td><td class="ptr">A, B</td><td>Routine screening at this stage of pregnancy</td></tr>
+      </table>
+    </div>
+
+    <div class="rule"><b>The rule to remember:</b> before any claim goes out, walk every service line and ask one question: what diagnosis on this claim makes this service necessary, and does the pointer say so?</div>
+  </div>
+</section>
+
+<section id="finding-codes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag gold">The Lookup</div>
+      <h2>Finding Codes: The 5 Step Lookup</h2>
+      <p>Coding is not memorizing codes. It is a lookup process with a fixed order, and the order matters on the job and on the CPC exam.</p>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="num pink">1</div><h3>Read the Documentation</h3><p>Everything starts with the provider's note. Codes come from what the note supports, never from a charge sheet alone.</p></div>
+      <div class="step"><div class="num mint">2</div><h3>ICD-10-CM Alphabetic Index</h3><p>Look the condition up by name to find a candidate code. Never code from the index alone; it is a finder, not the final word.</p></div>
+      <div class="step"><div class="num gold">3</div><h3>Verify in the Tabular List</h3><p>Confirm the code in the Tabular List, where the rules live: full character length, laterality, and instructional notes. Index first, Tabular always.</p></div>
+      <div class="step"><div class="num pink">4</div><h3>CPT Index and Guidelines</h3><p>Find the procedure in the CPT index, then read the section guidelines. Nearby codes differ by time, complexity, and approach.</p></div>
+      <div class="step"><div class="num mint">5</div><h3>HCPCS, Modifiers, and Edits</h3><p>Check HCPCS Level II for supplies and drugs, add modifiers the documentation supports, and run code pairs through the NCCI edits before the claim goes out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="ob-coding">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag pink">The Specialty Goal</div>
+      <h2>OB Coding Highlights</h2>
+      <p>Obstetrics coding is the specialty at the end of my path: CPC first, then the AAPC COBGC credential after hands on OB/GYN coding experience.</p>
+    </div>
+    <div class="panels">
+      <div class="panel pink">
+        <h3>The Global OB Package</h3>
+        <ul>
+          <li><b>59400</b> covers routine antepartum visits, delivery, and postpartum care when one provider or group gives the whole course of care.</li>
+          <li><b>59425</b> is antepartum care only, 4 to 6 visits, and <b>59426</b> is 7 or more visits, for when care is split between providers.</li>
+          <li>Fewer than 4 visits are billed with regular evaluation and management codes instead.</li>
+        </ul>
+      </div>
+      <div class="panel mint">
+        <h3>Prenatal Codes to Know</h3>
+        <ul>
+          <li><b>Z34 series</b> supervises a normal pregnancy; the last character states the trimester, as in Z34.02.</li>
+          <li><b>Z3A series</b> states the exact weeks of gestation, as in Z3A.24.</li>
+          <li><b>Z36.3</b> is antenatal screening for malformations, the reason behind the anatomy ultrasound (76805).</li>
+          <li><b>Chapter 15 O codes</b> tell the complication story. A normal pregnancy is a Z34 story; a complication is an O code story, sequenced first with Z3A added.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="billing">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag mint">The Billing Side</div>
+      <h2>Billing Highlights</h2>
+      <p>Coding decides what the claim says. Billing makes sure it goes out clean, gets paid, and gets fixed when it does not.</p>
+    </div>
+    <div class="panels">
+      <div class="panel mint">
+        <h3>The CMS-1500: Key Boxes</h3>
+        <ul>
+          <li><b>Box 21</b> holds the diagnosis list, the why of the claim.</li>
+          <li><b>Box 24</b> holds the service lines, and <b>Box 24E</b> holds each line's diagnosis pointer.</li>
+          <li><b>Box 24D</b> holds the procedure code and modifiers, and <b>Box 33</b> holds the billing provider information.</li>
+        </ul>
+      </div>
+      <div class="panel pink">
+        <h3>The Daily Billing Work</h3>
+        <ul>
+          <li><b>Charge entry</b> turns the visit's services into clean, coded charges. Accuracy here decides whether the claim pays the first time.</li>
+          <li><b>Payment posting</b> applies the payer's decision line by line: payments, contractual adjustments, and patient responsibility.</li>
+          <li><b>Denials and appeals</b> start with the CARC reason code: CO-197 means a missing authorization, CO-29 a timely filing miss, and PR codes move the balance to the patient.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="glossary">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag gold">Day One Terms</div>
+      <h2>Glossary Strip</h2>
+    </div>
+    <div class="gloss">
+      <div class="term"><h4>Medical Necessity</h4><p>The requirement that a service match the patient's condition, so the diagnosis explains why it was performed.</p></div>
+      <div class="term"><h4>Diagnosis Pointer</h4><p>The letter in Box 24E that links a service line back to the Box 21 diagnosis that justifies it.</p></div>
+      <div class="term"><h4>Alphabetic Index</h4><p>The lookup section of the ICD-10-CM book. It starts the search for a diagnosis code; it never finishes it.</p></div>
+      <div class="term"><h4>Tabular List</h4><p>The main body of the ICD-10-CM book, where every diagnosis code is verified against its full rules.</p></div>
+      <div class="term"><h4>Modifier</h4><p>A two character add on to a CPT or HCPCS code that adds a fact about the service without changing the base code.</p></div>
+      <div class="term"><h4>Prior Authorization</h4><p>Payer approval obtained before a service happens. Many services deny automatically without one.</p></div>
+      <div class="term"><h4>Charge Entry</h4><p>Entering services and charges into the billing system so a clean claim can be built.</p></div>
+      <div class="term"><h4>Payment Posting</h4><p>Recording payments, adjustments, and denials from the remittance advice onto the patient account, line by line.</p></div>
+      <div class="term"><h4>Denial</h4><p>A payer's refusal to pay a claim or line, given with a reason code, worked by correction, records, or appeal.</p></div>
+      <div class="term"><h4>Claim</h4><p>The bill sent to a payer asking for payment: the CMS-1500 on paper, or the 837P file electronically.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="notes">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="tag pink">Go Deeper</div>
+      <h2>Study Notes</h2>
+      <p>Every topic on this page comes from my full study files. Open any note to read the complete version, worked examples included.</p>
+    </div>
+    <div class="cards">
+      <a class="fcard pink" href="https://github.com/BrittanyNation/medical-coding-study-material/blob/main/README.md">
+        <div class="fname">README</div>
+        <h3>My Path and Overview</h3>
+        <p>The Nashville State certificate, the CPC goal, the COBGC specialty goal, and how this material is organized.</p>
+        <div class="go">Read the note</div>
+      </a>
+      <a class="fcard mint" href="https://github.com/BrittanyNation/medical-coding-study-material/blob/main/01-revenue-cycle.md">
+        <div class="fname">01 · Revenue Cycle</div>
+        <h3>The Revenue Cycle: 8 Steps</h3>
+        <p>Where coding and billing each sit inside the full path from scheduling to final payment.</p>
+        <div class="go">Read the note</div>
+      </a>
+      <a class="fcard gold" href="https://github.com/BrittanyNation/medical-coding-study-material/blob/main/02-how-codes-connect.md">
+        <div class="fname">02 · How Codes Connect</div>
+        <h3>Pointers and Medical Necessity</h3>
+        <p>Diagnosis pointers, Box 21 to Box 24E, with worked diabetes and OB prenatal examples.</p>
+        <div class="go">Read the note</div>
+      </a>
+      <a class="fcard pink" href="https://github.com/BrittanyNation/medical-coding-study-material/blob/main/03-finding-codes.md">
+        <div class="fname">03 · Finding Codes</div>
+        <h3>The Lookup Workflow</h3>
+        <p>Documentation, Alphabetic Index, Tabular List, CPT guidelines, HCPCS, modifiers, and NCCI edits.</p>
+        <div class="go">Read the note</div>
+      </a>
+      <a class="fcard mint" href="https://github.com/BrittanyNation/medical-coding-study-material/blob/main/04-glossary.md">
+        <div class="fname">04 · Glossary</div>
+        <h3>Day One Terms</h3>
+        <p>Plain language definitions for the terms every coding and billing student meets first.</p>
+        <div class="go">Read the note</div>
+      </a>
+      <a class="fcard gold" href="https://github.com/BrittanyNation/medical-coding-study-material/blob/main/05-practice-questions.md">
+        <div class="fname">05 · Practice Questions</div>
+        <h3>Practice Questions and Answer Key</h3>
+        <p>Questions covering linkage, lookup order, and code choice, with a full answer key.</p>
+        <div class="go">Read the note</div>
+      </a>
+      <a class="fcard pink" href="https://github.com/BrittanyNation/medical-coding-study-material/blob/main/06-ob-coding.md">
+        <div class="fname">06 · OB Coding</div>
+        <h3>OB Coding Study Notes</h3>
+        <p>The global OB package, prenatal Z codes, Chapter 15 O codes, and a worked 24 week example.</p>
+        <div class="go">Read the note</div>
+      </a>
+      <a class="fcard mint" href="https://github.com/BrittanyNation/medical-coding-study-material/blob/main/07-billing-study.md">
+        <div class="fname">07 · Billing Study</div>
+        <h3>Medical Billing Study Notes</h3>
+        <p>The claim lifecycle, key CMS-1500 boxes, denials, CARC codes, and how billing job titles map to the cycle.</p>
+        <div class="go">Read the note</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="brand">Brittany Nation <span style="color:var(--pink);">|</span> Medical Coding Studies</div>
+    <p>Study material from a CPC candidate on the Nashville State Medical Coding path. A learning record, shared for study and portfolio purposes.</p>
+    <p style="margin-top:8px;"><a href="https://github.com/BrittanyNation/medical-coding-study-material">View the study repository on GitHub</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
